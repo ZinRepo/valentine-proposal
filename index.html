@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine? 💝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffc3a0 0%, #ffafbd 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+        }
+
+        .bear {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .bear-face {
+            width: 120px;
+            height: 120px;
+            background: #f4a261;
+            border-radius: 50%;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .bear-ear {
+            width: 40px;
+            height: 40px;
+            background: #f4a261;
+            border-radius: 50%;
+            position: absolute;
+            top: -10px;
+        }
+
+        .bear-ear.left {
+            left: 0;
+        }
+
+        .bear-ear.right {
+            right: 0;
+        }
+
+        .bear-eye {
+            width: 8px;
+            height: 8px;
+            background: #2d2d2d;
+            border-radius: 50%;
+            position: absolute;
+            top: 45px;
+        }
+
+        .bear-eye.left {
+            left: 35px;
+        }
+
+        .bear-eye.right {
+            right: 35px;
+        }
+
+        .bear-nose {
+            width: 15px;
+            height: 12px;
+            background: #2d2d2d;
+            border-radius: 50% 50% 50% 50%;
+            position: absolute;
+            bottom: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .heart {
+            position: absolute;
+            top: -20px;
+            right: 10px;
+            width: 40px;
+            height: 40px;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 32px;
+            background: #ff6b9d;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .heart::before {
+            left: 10px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #2d2d2d;
+            margin-bottom: 50px;
+            font-weight: 600;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            min-height: 60px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        #yesBtn {
+            background: #ff6b9d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+        }
+
+        #yesBtn:hover {
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.6);
+        }
+
+        #noBtn {
+            background: #f0f0f0;
+            color: #666;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: absolute;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="bear">
+            <div class="heart"></div>
+            <div class="bear-face">
+                <div class="bear-ear left"></div>
+                <div class="bear-ear right"></div>
+                <div class="bear-eye left"></div>
+                <div class="bear-eye right"></div>
+                <div class="bear-nose"></div>
+            </div>
+        </div>
+        
+        <h1>You little devil, will you be my valentine?</h1>
+        
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+        
+        <div class="footer">Try clicking "No" if you dare 😏</div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const container = document.querySelector('.container');
+
+        // Yes button click - navigate to success page
+        yesBtn.addEventListener('click', function() {
+            window.location.href = 'yes.html';
+        });
+
+        // No button avoids the cursor
+        function moveNoButton() {
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            
+            // Get random position within container
+            const maxX = containerRect.width - btnRect.width - 40;
+            const maxY = containerRect.height - btnRect.height - 40;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Move button on hover
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        
+        // Move button on touch (for mobile)
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        // Initial position for No button
+        window.addEventListener('load', function() {
+            noBtn.style.left = '250px';
+            noBtn.style.top = '0px';
+        });
+    </script>
+</body>
+</html>
